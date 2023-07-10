@@ -122,7 +122,22 @@ selector {
 함수는 가능한 한 명확한 역할을 수행하도록 만들어야 합니다. 이름은 동사로 시작하는 것이 좋으며, 기능을 명확히 알 수 있게 작성해야 합니다.
 
 === 주석 ===
-복잡한 코드 블록 또는 함수에 대한 설명을 주석으로 추가하세요. 이렇게 하면 다른 개발자가 코드의 작동 방식을 이해하는 데 도움이 됩니다.
+* 복잡한 코드 블록 또는 함수에 대한 설명을 주석으로 추가하세요. 이렇게 하면 다른 개발자가 코드의 작동 방식을 이해하는 데 도움이 됩니다.
+* 주석은 관련 코드 윗줄에 써야 합니다. 조건문이나 루프의 경우에는 해당 키워드의 윗줄에 주석을 씁니다.
+```javascript
+// If foo is bar, do something.
+if ($foo->isBar())
+{
+    // Note: this will do X, Y, and Z.
+    $foo->doSomething();
+}
+// Otherwise, do something else.
+else
+{
+    // TODO: Refactor this later.
+    $foo->doSomethingElse();
+}
+```
 
 === 코드의 재사용 ===
 가능하면 코드를 재사용하세요. 같은 코드를 반복해서 작성하는 것보다는, 해당 코드를 함수로 만들어 호출하는 것이 유지보수하기 더 쉽습니다.
@@ -135,6 +150,72 @@ selector {
 
 === 비동기 코드 ===
 <code>Promise</code>나 <code>async</code>/<code>await</code>를 사용하여 비동기 코드를 작성하세요. 이는 코드의 가독성을 향상시키며, 비동기 로직을 더 쉽게 추적할 수 있게 합니다.
+
+=== 조건문 또는 순환문 ===
+* 클래스 및 함수 선언과 <code>if</code>, <code>for</code>, <code>foreach</code>, <code>while</code> 등의 중괄호는 다음 줄에 씁니다.
+```javascript
+class Foo
+{                              // RIGHT
+    public function bar() {    // WRONG
+
+    }
+}
+```
+
+* 조건문이나 순환문 내에 하나의 명령만 있는 경우에도 반드시 중괄호를 사용합니다. 그래야 나중에 명령이 추가될 경우 수정하기 편리합니다.
+```javascript
+if (!$foo) return false;    // WRONG
+if (!$bar)                  // RIGHT
+{
+    return true;
+}
+```
+
+* 클로져는 같은 줄에 중괄호를 쓸 수 있으며, 이 경우 중괄호 앞뒤에 한 칸씩 공백을 두어 클로져가 시작되고 끝나는 지점을 찾기 쉽도록 합니다. 닫는 중괄호와 그 뒤의 기호 사이에는 공백을 두지 않습니다.
+```javascript
+$foo = function($bar) { return $bar + 1; };    // RIGHT
+$foo = function($bar) {                        // RIGHT
+    return $bar + 1;
+};
+$foo = function($bar){return $bar + 1;};       // WRONG
+```
+
+* 함수 호출시 함수명과 괄호 사이, 괄호와 인자 사이에 공백을 두지 않습니다. 인자를 구분하는 쉼표는 뒤쪽에만 한 칸의 공백을 둡니다.
+```javascript
+function foobar($baz, $param)        // RIGHT
+function foobar ( $baz , $param )    // WRONG
+```
+
+* 배열 내의 요소들을 구분하는 쉼표도 뒤쪽에만 한 칸의 공백을 둡니다.
+```javascript
+array(1, 2, 3)    // RIGHT
+array(1,2,3)      // WRONG
+array(1 ,2 ,3)    // WRONG
+```
+<code>if</code>, <code>for</code>, <code>foreach</code>, <code>while</code> 등의 키워드 뒤에는 한 칸의 공백을 두는 것이 원칙이나, 이런 코드 주변에서는 공백 없이 쓸 수도 있습니다. ==, !=, > 등의 연산자는 항상 앞뒤에 한 칸씩 공백을 둡니다.
+```javascript
+if ($foo === $bar)    // RECOMMENDED
+if($foo === $bar)     // OK
+if($foo==$bar){       // WRONG
+```
+
+* 여러 줄에 걸쳐 배열을 선언할 경우, 마지막 구성요소 뒤에 쉼표를 남깁니다. 그래야 나중에 구성요소를 추가할 때 편리합니다.
+```javascript
+$animals = array(
+    'bear',
+    'cat',
+    'dog',    // COMMA
+);
+```
+
+* 단, 자바스크립트 및 JSON에서는 마지막 쉼표를 반드시 삭제해야 합니다. 쉼표를 남겨둘 경우 일부 브라우저에서 오류가 발생할 수 있기 때문입니다.
+```javascript
+var animals = [
+    'bear',
+    'cat',
+    'dog'    // NO COMMA
+];
+```
 
 == DB 구조 및 SQL ==
 <code>SQL</code> 코드도 깃허브에 업로드 해야 합니다.
